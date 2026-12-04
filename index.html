@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Paper Register</p>
+        <h1>Two Ends</h1>
+        <p class="subtitle">Fold the sheet and punch only the two marked cells on the original grid.</p>
+      </div>
+      <p id="goal" class="status" role="status"></p>
+    </header>
+    <div class="workspace">
+      <section class="panel plank" aria-labelledby="folded-heading">
+        <header class="panel-header"><h2 id="folded-heading">Folded sheet</h2><span id="size"></span></header>
+        <div id="folded" class="paper-grid" aria-label="Choose a folded paper cell"></div>
+        <div class="hint">Numbers on the sheet show the number of layers.</div>
+      </section>
+      <section class="panel plank" aria-labelledby="original-heading">
+        <header class="panel-header"><h2 id="original-heading">Original sheet</h2><span>6 × 4</span></header>
+        <div id="original" class="paper-grid output" aria-label="Original cut pattern"></div>
+        <div class="legend"><span><i class="target-dot"></i> Target</span><span><i class="hole-dot"></i> Hole</span></div>
+      </section>
+    </div>
+    <div class="workspace controls">
+      <section class="panel tools" aria-labelledby="fold-heading">
+        <header class="panel-header"><h2 id="fold-heading">Fold along a line</h2></header>
+        <form id="fold-form" class="control-form">
+          <label>Axis<select id="axis"><option value="x">Vertical</option><option value="y">Horizontal</option></select></label>
+          <label>Line<input id="seam" type="number" step="1" value="3" required></label>
+          <label>Raise<select id="side"><option value="low">Left side</option><option value="high">Right side</option></select></label>
+          <button type="submit">Fold</button>
+        </form>
+      </section>
+      <section class="panel tools" aria-labelledby="punch-heading">
+        <header class="panel-header"><h2 id="punch-heading">Punch layers</h2><span id="selected"></span></header>
+        <ol id="layers" aria-label="Layers from top to bottom"></ol>
+        <form id="punch-form" class="control-form">
+          <label>Depth<input id="depth" type="number" min="1" step="1" value="1" required></label>
+          <button type="submit">Punch layers</button>
+        </form>
+      </section>
+    </div>
+    <footer class="footer">
+      <p id="feedback" role="status"></p>
+      <div><button id="undo" type="button" class="secondary">Undo</button><button id="reset" type="button" class="secondary">New sheet</button></div>
+    </footer>
+  </main>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>
