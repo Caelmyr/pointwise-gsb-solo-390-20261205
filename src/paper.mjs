@@ -1,5 +1,10 @@
-export const paperVersion = 'paper-register/1';
+export const paperVersion = 'paper-register/2';
 export const cellKey = (x, y) => `${x},${y}`;
+
+export const corners = Object.freeze(['nw', 'ne', 'sw', 'se']);
+export const faces = Object.freeze(['front', 'back']);
+export const identityCorners = Object.freeze({nw: 'nw', ne: 'ne', sw: 'sw', se: 'se'});
+export const oppositeFace = face => (face === 'front' ? 'back' : 'front');
 
 export function createPaper(width, height) {
   if (![width, height].every(size => Number.isInteger(size) && size >= 2 && size <= 12)) {
@@ -9,7 +14,9 @@ export function createPaper(width, height) {
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const id = cellKey(x, y);
-      cells[id] = Object.freeze([Object.freeze({id, x, y, face: 'front'})]);
+      cells[id] = Object.freeze([Object.freeze({
+        id, x, y, face: 'front', corners: identityCorners,
+      })]);
     }
   }
   return Object.freeze({version: paperVersion, width, height, cells: Object.freeze(cells)});

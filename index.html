@@ -12,20 +12,30 @@
       <div>
         <p class="eyebrow">Paper Register</p>
         <h1>Two Ends</h1>
-        <p class="subtitle">Fold the sheet and punch only the two marked cells on the original grid.</p>
+        <p class="subtitle">Fold the sheet, punch the two marked cells, then read the printed colors through pre-cut corner windows.</p>
       </div>
       <p id="goal" class="status" role="status"></p>
     </header>
     <div class="workspace">
       <section class="panel plank" aria-labelledby="folded-heading">
-        <header class="panel-header"><h2 id="folded-heading">Folded sheet</h2><span id="size"></span></header>
-        <div id="folded" class="paper-grid" aria-label="Choose a folded paper cell"></div>
-        <div class="hint">Numbers on the sheet show the number of layers.</div>
+        <header class="panel-header">
+          <h2 id="folded-heading">Folded sheet</h2>
+          <div class="view-switch" role="group" aria-label="Viewing side">
+            <button type="button" id="view-top" class="chip" aria-pressed="true">Top view</button>
+            <button type="button" id="view-bottom" class="chip" aria-pressed="false">Bottom view</button>
+          </div>
+        </header>
+        <div id="folded" class="paper-grid" aria-label="Choose a folded paper cell and corner"></div>
+        <div class="hint">Each cell shows the color seen through its four corners. Pick a corner to inspect the real layers it crosses.</div>
       </section>
       <section class="panel plank" aria-labelledby="original-heading">
         <header class="panel-header"><h2 id="original-heading">Original sheet</h2><span>6 × 4</span></header>
-        <div id="original" class="paper-grid output" aria-label="Original cut pattern"></div>
-        <div class="legend"><span><i class="target-dot"></i> Target</span><span><i class="hole-dot"></i> Hole</span></div>
+        <div id="original" class="paper-grid output" aria-label="Original cut, print and window pattern"></div>
+        <div class="legend">
+          <span><i class="target-dot"></i> Target</span>
+          <span><i class="hole-dot"></i> Hole</span>
+          <span><i class="window-dot"></i> Window</span>
+        </div>
       </section>
     </div>
     <div class="workspace controls">
@@ -38,18 +48,43 @@
           <button type="submit">Fold</button>
         </form>
       </section>
-      <section class="panel tools" aria-labelledby="punch-heading">
-        <header class="panel-header"><h2 id="punch-heading">Punch layers</h2><span id="selected"></span></header>
-        <ol id="layers" aria-label="Layers from top to bottom"></ol>
+      <section class="panel tools" aria-labelledby="print-heading">
+        <header class="panel-header"><h2 id="print-heading">Print &amp; windows</h2><span id="print-selected">No cell chosen</span></header>
+        <form id="print-form" class="control-form">
+          <label>Face<select id="print-face"><option value="front">Front</option><option value="back">Back</option></select></label>
+          <label>Corner<select id="print-corner"><option value="nw">Northwest</option><option value="ne">Northeast</option><option value="sw">Southwest</option><option value="se">Southeast</option></select></label>
+          <label>Ink<input id="print-color" type="color" value="#1f6f8b"></label>
+          <button type="submit" name="intent" value="color">Print sample</button>
+          <button type="submit" name="intent" value="clear" class="secondary">Clear print</button>
+          <label class="check"><input id="print-window" type="checkbox"> Cut corner window</label>
+        </form>
+        <p class="hint">A window is open from both faces. A blank printed corner stays opaque; blank ink is never a window.</p>
+      </section>
+      <section class="panel tools span-two" aria-labelledby="sight-heading">
+        <header class="panel-header">
+          <h2 id="sight-heading">Sight line &amp; press</h2>
+          <div class="view-switch" role="group" aria-label="Inspected corner">
+            <button type="button" class="chip corner-chip" data-corner="nw" aria-pressed="false">NW</button>
+            <button type="button" class="chip corner-chip" data-corner="ne" aria-pressed="false">NE</button>
+            <button type="button" class="chip corner-chip" data-corner="sw" aria-pressed="true">SW</button>
+            <button type="button" class="chip corner-chip" data-corner="se" aria-pressed="false">SE</button>
+          </div>
+        </header>
+        <ol id="layers" aria-label="Real layers met by the sight line, near to far"></ol>
         <form id="punch-form" class="control-form">
-          <label>Depth<input id="depth" type="number" min="1" step="1" value="1" required></label>
+          <label>Press depth<input id="depth" type="number" min="1" step="1" value="1" required></label>
           <button type="submit">Punch layers</button>
+          <button type="button" id="export" class="secondary">Export transparent window image</button>
         </form>
       </section>
     </div>
     <footer class="footer">
       <p id="feedback" role="status"></p>
-      <div><button id="undo" type="button" class="secondary">Undo</button><button id="reset" type="button" class="secondary">New sheet</button></div>
+      <div>
+        <button id="undo" type="button" class="secondary">Undo</button>
+        <button id="reset-prints" type="button" class="secondary">Practice prints</button>
+        <button id="reset" type="button" class="secondary">New sheet</button>
+      </div>
     </footer>
   </main>
   <script type="module" src="src/app.mjs"></script>
