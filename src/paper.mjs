@@ -6,13 +6,24 @@ export function createPaper(width, height) {
     throw new Error('Use between 2 and 12 cells on each side.');
   }
   const cells = {};
+  // Orientation of every original cell's material in the current folded grid frame.
+  // `lr`/`tb` are parities of axis reflections the layer has undergone: each vertical
+  // fold the layer rides swaps its left/right sides in the folded frame, each horizontal
+  // fold swaps top/bottom. This is geometric, so it stays correct after mixed-axis folds
+  // and cannot be inferred from the front/back face alone.
+  const orient = {};
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const id = cellKey(x, y);
       cells[id] = Object.freeze([Object.freeze({id, x, y, face: 'front'})]);
+      orient[id] = Object.freeze({lr: 0, tb: 0});
     }
   }
-  return Object.freeze({version: paperVersion, width, height, cells: Object.freeze(cells)});
+  return Object.freeze({
+    version: paperVersion, width, height,
+    cells: Object.freeze(cells),
+    orient: Object.freeze(orient),
+  });
 }
 
 export function location(key) {
@@ -21,6 +32,10 @@ export function location(key) {
 
 export function stackAt(paper, x, y) {
   return paper.cells[cellKey(x, y)] ?? [];
+}
+
+export function orientationOf(paper, id) {
+  return paper.orient?.[id] ?? Object.freeze({lr: 0, tb: 0});
 }
 
 export function occupiedBounds(paper) {

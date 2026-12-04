@@ -12,7 +12,7 @@
       <div>
         <p class="eyebrow">Paper Register</p>
         <h1>Two Ends</h1>
-        <p class="subtitle">Fold the sheet and punch only the two marked cells on the original grid.</p>
+        <p class="subtitle">Fold the sheet, punch the marked cells, and run the edge knife along folded grid edges to separate the ends.</p>
       </div>
       <p id="goal" class="status" role="status"></p>
     </header>
@@ -20,12 +20,22 @@
       <section class="panel plank" aria-labelledby="folded-heading">
         <header class="panel-header"><h2 id="folded-heading">Folded sheet</h2><span id="size"></span></header>
         <div id="folded" class="paper-grid" aria-label="Choose a folded paper cell"></div>
-        <div class="hint">Numbers on the sheet show the number of layers.</div>
+        <div class="hint">Click a cell to select it, then click one of the edge handles on its border — or choose an edge in the Edge knife panel.</div>
       </section>
       <section class="panel plank" aria-labelledby="original-heading">
-        <header class="panel-header"><h2 id="original-heading">Original sheet</h2><span>6 × 4</span></header>
-        <div id="original" class="paper-grid output" aria-label="Original cut pattern"></div>
-        <div class="legend"><span><i class="target-dot"></i> Target</span><span><i class="hole-dot"></i> Hole</span></div>
+        <header class="panel-header">
+          <h2 id="original-heading">Original sheet</h2>
+          <div class="view-switch" role="group" aria-label="Original sheet view">
+            <button type="button" id="view-pattern" class="view-tab" aria-pressed="true">Pattern</button>
+            <button type="button" id="view-inspect" class="view-tab" aria-pressed="false">Cut map</button>
+          </div>
+        </header>
+        <div class="plank-body">
+          <div id="original" class="paper-grid output" aria-label="Original cut pattern"></div>
+          <div id="inspect-summary" class="inspect-summary" hidden></div>
+          <div id="inspect-detail" class="inspect-detail" aria-live="polite"></div>
+          <div class="legend"><span><i class="target-dot"></i> Target</span><span><i class="hole-dot"></i> Hole (inside cell)</span></div>
+        </div>
       </section>
     </div>
     <div class="workspace controls">
@@ -45,8 +55,28 @@
           <label>Depth<input id="depth" type="number" min="1" step="1" value="1" required></label>
           <button type="submit">Punch layers</button>
         </form>
+        <p class="hint">The press punches holes inside cells; holes never count as broken bridges.</p>
+      </section>
+      <section class="panel tools knife-panel" aria-labelledby="knife-heading">
+        <header class="panel-header"><h2 id="knife-heading">Edge knife</h2><span id="knife-context"></span></header>
+        <p class="hint">A narrow blade follows the chosen folded edge and cuts the top layers down to the depth. Each layer is traced through its own folds back to the real original edge.</p>
+        <div id="edge-picker" class="edge-picker" role="group" aria-label="Edge to cut">
+          <button type="button" class="edge-choice" data-side="top" aria-pressed="false"><span class="arrow" aria-hidden="true">&#8593;</span>Top</button>
+          <button type="button" class="edge-choice" data-side="right" aria-pressed="false"><span class="arrow" aria-hidden="true">&#8594;</span>Right</button>
+          <button type="button" class="edge-choice" data-side="bottom" aria-pressed="false"><span class="arrow" aria-hidden="true">&#8595;</span>Bottom</button>
+          <button type="button" class="edge-choice" data-side="left" aria-pressed="false"><span class="arrow" aria-hidden="true">&#8592;</span>Left</button>
+        </div>
+        <form id="cut-form" class="control-form">
+          <label>Depth<input id="cut-depth" type="number" min="1" step="1" value="1" required></label>
+          <button type="submit" class="knife-button">Cut edge</button>
+        </form>
+        <p id="knife-note" class="hint"></p>
       </section>
     </div>
+    <section class="panel log-panel" aria-labelledby="log-heading">
+      <header class="panel-header"><h2 id="log-heading">Knife strokes</h2><span id="cut-count" class="panel-meta"></span></header>
+      <ol id="cut-log" class="stroke-log" aria-label="Every knife stroke, folded edge, layer depth and resolved original edge"></ol>
+    </section>
     <footer class="footer">
       <p id="feedback" role="status"></p>
       <div><button id="undo" type="button" class="secondary">Undo</button><button id="reset" type="button" class="secondary">New sheet</button></div>
